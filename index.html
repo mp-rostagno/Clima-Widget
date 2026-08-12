@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titulo -->
+    <title>Widget Clima</title>
+
+    <!-- Stylesheel -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="card">
+
+
+    <div class="clima">
+
+        <img src="img/clear.png" class="clima-icon" alt="icono de clima">
+        <h1 class="temp"></h1>
+        <h2 class="ciudad"></h2>
+
+        <div class="detalles">
+
+            <div class="col">
+                <img src="img/humidity.png"  class="humedad-icon" alt="icono humedad">
+                <div>
+                    <p class="humedad"></p> 
+                    <p>Humedad</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <img src="img/wind.png"  class="viento-icon" alt="icono viento">
+                <div>
+                    <p class="viento"></p> 
+                    <p>Viento</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    
+</body>
+</html>
+
+
+<script>
+
+    const apiKey =  "13af249873364f2118c1731491096697" ;
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=cordoba";
+
+    const searchBox = document.querySelector(".search input")
+    const searchBtn = document.querySelector(".search button")
+
+    const weatherIcon = document.querySelector(".clima-icon")
+
+    async function checkWeather() {
+
+        const response = await fetch(apiUrl + `&appid=${apiKey}`);
+        var data = await response.json();
+
+        console.log(data);
+
+        document.querySelector(".ciudad").innerHTML = data.name;
+        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + " °C";
+        document.querySelector(".humedad").innerHTML = data.main.humidity + "%";
+        document.querySelector(".viento").innerHTML = data.wind.speed + " Km/h"; 
+
+        if(data.weather[0].main == "Clouds"){
+            weatherIcon.src = "img/clouds.png";
+        }
+        else if(data.weather[0].main == "Clear"){
+            cweathercon.src = "img/clear.png";
+        }
+        else if(data.weather[0].main == "Rain"){
+            weatherIcon.src = "img/rain.png";
+        }
+        else if(data.weather[0].main == "Drizzle"){
+            weatherIcon.src = "img/drizzle.png";
+        }
+        else if(data.weather[0].main == "Mist"){
+            weatherIcon.src = "img/mist.png";
+        }
+        
+        
+    } ;
+
+
+
+checkWeather();
+
+
+
+
+
+
+</script>
